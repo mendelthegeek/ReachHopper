@@ -22,9 +22,9 @@ public class BetterHopperBlockEntityBehavior: BlockEntityBehavior
             id = sapi.Event.RegisterGameTickListener((delta) =>
             {
                 IWorldAccessor world = api.World;
-                //align the position to the center of the block
-                Vec3d pos = Pos.ToVec3d().OffsetCopy(0.5, 1.5, 0.5);
-                Entity[] items = world.GetEntitiesAround(pos, 0.6f, 1.0f, entity => entity is EntityItem);
+                 // Center 2.0 blocks above the hopper with a 1.5f vertical half-height (covers Y+0.5 to Y+3.5)
+                Vec3d pos = Pos.ToVec3d().OffsetCopy(0.5, 2.0, 0.5);
+                Entity[] items = world.GetEntitiesAround(pos, 0.6f, 1.5f, entity => entity is EntityItem);
                 foreach (Entity item in items)
                 {
                     sapi.Logger.Debug($"Armel: {item}");
